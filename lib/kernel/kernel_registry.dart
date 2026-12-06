@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'agent_kernel.dart';
 import 'claude_code/claude_code_kernel.dart';
+import 'pi/pi_kernel.dart';
+import 'pi/pi_transport.dart';
 import '../remote/remote_claude.dart';
 
 /// The kernels the user can pick from. Another kernel is an adapter and a
@@ -35,7 +37,15 @@ abstract final class KernelRegistry {
     catalog: const ClaudeCatalog(),
   );
 
-  static List<KernelDescriptor> _all = [claudeCode];
+  static final KernelDescriptor pi = KernelDescriptor(
+    id: 'pi',
+    label: 'Pi',
+    icon: Icons.terminal_rounded,
+    description: 'Pi coding agent',
+    create: (context) => PiKernel(pi, context, start: startPi),
+  );
+
+  static List<KernelDescriptor> _all = [claudeCode, pi];
 
   static List<KernelDescriptor> get all => _all;
 
