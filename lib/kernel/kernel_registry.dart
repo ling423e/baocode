@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'agent_kernel.dart';
 import 'claude_code/claude_code_kernel.dart';
+import 'pi/pi_catalog.dart';
 import 'pi/pi_kernel.dart';
 import 'pi/pi_transport.dart';
 import '../remote/remote_claude.dart';
@@ -43,6 +44,7 @@ abstract final class KernelRegistry {
     icon: Icons.terminal_rounded,
     description: 'Pi coding agent',
     create: (context) => PiKernel(pi, context, start: startPi),
+    catalog: createPiCatalog(),
   );
 
   static List<KernelDescriptor> _all = [claudeCode, pi];

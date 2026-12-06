@@ -7,6 +7,7 @@ import '../../chat/chat_models.dart';
 import '../agent_kernel.dart';
 import '../kernel_event.dart';
 import '../kernel_types.dart';
+import 'pi_catalog.dart';
 import 'pi_transport.dart';
 
 /// Starts a Pi process for this kernel (a test replaces it with a fake).
@@ -22,7 +23,8 @@ class PiKernel
         SelectsEffort,
         ProvidesCommands,
         ReportsContext,
-        RenamesSession {
+        RenamesSession,
+        LoadsHistory {
   PiKernel(this.descriptor, this._context, {required this.start});
 
   @override
@@ -62,6 +64,28 @@ class PiKernel
 
   /// Set while Pi compacts: prompts wait for it.
   Completer<void>? _compaction;
+
+  bool _loadingHistory = false;
+
+  @override
+  bool get loadingHistory => _loadingHistory;
+
+  @override
+  bool get hasEarlierHistory => false;
+
+  @override
+  bool get loadingEarlier => false;
+
+  @override
+  Future<void> loadEarlier() async {}
+
+  @override
+  Future<List<({String promptUuid, int occurrences})>> searchEarlier(
+    RegExp pattern,
+  ) async => const [];
+
+  @override
+  Future<void> loadUntil(String promptUuid) async {}
 
   // Models, thinking, commands and context, as Pi reports them.
   final Map<String, Map<String, Object?>> _models = {};
@@ -136,6 +160,15 @@ class PiKernel
         _loadEffortLevels(),
         _refreshStats(),
       ]);
+      if (_context.resume?.path case final path?) {
+        _loadingHistory = true;
+        final history = await readPiHistory(path);
+        _loadingHistory = false;
+        if (history.isNotEmpty) {
+          emit(HistoryPrepended(nextSeq, history));
+          emitInfoChanged();
+        }
+      }
       _health = KernelHealth.ready;
       emitInfoChanged();
       _opening?.complete();
