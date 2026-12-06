@@ -4,7 +4,7 @@ import 'agent_kernel.dart';
 import 'claude_code/claude_code_kernel.dart';
 import 'pi/pi_catalog.dart';
 import 'pi/pi_kernel.dart';
-import 'pi/pi_transport.dart';
+import 'pi/pi_remote.dart';
 import '../remote/remote_claude.dart';
 
 /// The kernels the user can pick from. Another kernel is an adapter and a
@@ -43,7 +43,7 @@ abstract final class KernelRegistry {
     label: 'Pi',
     icon: Icons.terminal_rounded,
     description: 'Pi coding agent',
-    create: (context) => PiKernel(pi, context, start: startPi),
+    create: (context) => PiKernel(pi, context, start: startPiOnHost),
     catalog: createPiCatalog(),
   );
 
