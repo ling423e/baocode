@@ -9658,5 +9658,20 @@
     }
   },
   "generalSettingsAutoGuessEncoding": "Auto Guess Encoding",
-  "generalSettingsAutoGuessEncodingDescription": "Automatically guess the character set encoding when opening non-UTF-8 files (GBK, Shift JIS, Big5, etc.)."
+  "generalSettingsAutoGuessEncodingDescription": "Automatically guess the character set encoding when opening non-UTF-8 files (GBK, Shift JIS, Big5, etc.).",
+  "settingsPiTitle": "Pi",
+  "settingsPiDescription": "Pi coding agent CLI: BaoCode runs the Pi installed on this machine, with its own sign-in.",
+  "settingsPiChecking": "Checking Pi…",
+  "settingsPiNotInstalled": "Pi was not found",
+  "settingsPiNotRunning": "Pi is installed but does not run",
+  "settingsPiNoModels": "Not signed in: run pi auth login in a terminal",
+  "settingsPiRecheck": "Check again",
+  "settingsPiModels": "{count} models",
+  "@settingsPiModels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

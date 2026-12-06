@@ -4122,5 +4122,20 @@
   "generalSettingsFileEncodingDescription": "读写文件时使用的默认字符集编码（files.encoding）。",
   "generalSettingsFileEncodingLabel": "默认文件编码：{encoding}",
   "generalSettingsAutoGuessEncoding": "自动推测文件编码",
-  "generalSettingsAutoGuessEncodingDescription": "打开非 UTF-8 文件时自动推测其字符集编码（如 GBK、Shift JIS、Big5 等）。"
+  "generalSettingsAutoGuessEncodingDescription": "打开非 UTF-8 文件时自动推测其字符集编码（如 GBK、Shift JIS、Big5 等）。",
+  "settingsPiTitle": "Pi",
+  "settingsPiDescription": "Pi 编码智能体 CLI：BaoCode 直接运行本机已安装的 Pi，沿用它的登录。",
+  "settingsPiChecking": "正在检测 Pi…",
+  "settingsPiNotInstalled": "未找到 Pi",
+  "settingsPiNotRunning": "已安装但无法运行",
+  "settingsPiNoModels": "未登录：在终端运行 pi auth login",
+  "settingsPiRecheck": "重新检测",
+  "settingsPiModels": "已配置 {count} 个模型",
+  "@settingsPiModels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

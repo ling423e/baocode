@@ -14462,4 +14462,31 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get generalSettingsAutoGuessEncodingDescription =>
       '打开非 UTF-8 文件时自动推测其字符集编码（如 GBK、Shift JIS、Big5 等）。';
+
+  @override
+  String get settingsPiTitle => 'Pi';
+
+  @override
+  String get settingsPiDescription =>
+      'Pi 编码智能体 CLI：BaoCode 直接运行本机已安装的 Pi，沿用它的登录。';
+
+  @override
+  String get settingsPiChecking => '正在检测 Pi…';
+
+  @override
+  String get settingsPiNotInstalled => '未找到 Pi';
+
+  @override
+  String get settingsPiNotRunning => '已安装但无法运行';
+
+  @override
+  String get settingsPiNoModels => '未登录：在终端运行 pi auth login';
+
+  @override
+  String get settingsPiRecheck => '重新检测';
+
+  @override
+  String settingsPiModels(int count) {
+    return '已配置 $count 个模型';
+  }
 }

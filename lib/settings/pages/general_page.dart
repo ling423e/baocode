@@ -20,6 +20,7 @@ import '../../ide/ide_notifications.dart' show IdeSeverity;
 import '../../kernel/claude_code/claude_core_setting.dart';
 import '../../kernel/claude_code/claude_path_setting.dart';
 import '../../kernel/commit_attribution.dart';
+import 'pi_settings.dart';
 import '../../kernel/prompt_suggestions.dart';
 import '../../chat/auto_keep_changes_setting.dart';
 import '../../chat/composer/composer_polish.dart' show ComposerPolishSetting;
@@ -552,6 +553,7 @@ class GeneralSettingsPage extends StatelessWidget {
                   ),
                 ],
               ),
+            if (!kIsWeb) const PiSettingsGroup(),
             if (bash case final bash?)
               SettingsGroup(
                 title: l10n.generalSettingsCommandLine,

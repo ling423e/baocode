@@ -15298,4 +15298,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get generalSettingsAutoGuessEncodingDescription =>
       'Automatically guess the character set encoding when opening non-UTF-8 files (GBK, Shift JIS, Big5, etc.).';
+
+  @override
+  String get settingsPiTitle => 'Pi';
+
+  @override
+  String get settingsPiDescription =>
+      'Pi coding agent CLI: BaoCode runs the Pi installed on this machine, with its own sign-in.';
+
+  @override
+  String get settingsPiChecking => 'Checking Pi…';
+
+  @override
+  String get settingsPiNotInstalled => 'Pi was not found';
+
+  @override
+  String get settingsPiNotRunning => 'Pi is installed but does not run';
+
+  @override
+  String get settingsPiNoModels =>
+      'Not signed in: run pi auth login in a terminal';
+
+  @override
+  String get settingsPiRecheck => 'Check again';
+
+  @override
+  String settingsPiModels(int count) {
+    return '$count models';
+  }
 }

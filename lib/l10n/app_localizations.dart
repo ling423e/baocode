@@ -24792,6 +24792,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Automatically guess the character set encoding when opening non-UTF-8 files (GBK, Shift JIS, Big5, etc.).'**
   String get generalSettingsAutoGuessEncodingDescription;
+
+  /// No description provided for @settingsPiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pi'**
+  String get settingsPiTitle;
+
+  /// No description provided for @settingsPiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pi coding agent CLI: BaoCode runs the Pi installed on this machine, with its own sign-in.'**
+  String get settingsPiDescription;
+
+  /// No description provided for @settingsPiChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Pi…'**
+  String get settingsPiChecking;
+
+  /// No description provided for @settingsPiNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pi was not found'**
+  String get settingsPiNotInstalled;
+
+  /// No description provided for @settingsPiNotRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Pi is installed but does not run'**
+  String get settingsPiNotRunning;
+
+  /// No description provided for @settingsPiNoModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in: run pi auth login in a terminal'**
+  String get settingsPiNoModels;
+
+  /// No description provided for @settingsPiRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get settingsPiRecheck;
+
+  /// No description provided for @settingsPiModels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} models'**
+  String settingsPiModels(int count);
 }
 
 class _AppLocalizationsDelegate
